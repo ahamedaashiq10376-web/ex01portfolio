@@ -25,5 +25,6 @@ export const env = {
   mongodbDbName: (process.env.MONGODB_DB_NAME || 'aashiq_portfolio').trim(),
   gmailUser: (process.env.GMAIL_USER || '').trim(),
   gmailAppPassword: (process.env.GMAIL_APP_PASSWORD || '').trim(),
+  resendApiKey: (process.env.RESEND_API_KEY || '').trim(),
   mailReceiver: (process.env.MAIL_RECEIVER || 'ahamedaashiq10376@mountzion.ac.in').trim(),
 };
