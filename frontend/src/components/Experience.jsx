@@ -1,5 +1,5 @@
 import React from 'react';
-import { Briefcase, Calendar, CheckCircle2, Code2, Rocket } from 'lucide-react';
+import { Briefcase, Calendar, CheckCircle2, Rocket } from 'lucide-react';
 
 const Experience = () => {
   const experiences = [
@@ -31,7 +31,7 @@ const Experience = () => {
   ];
 
   return (
-    <section id="experience" style={{ background: 'rgba(14, 19, 34, 0.4)', position: 'relative' }}>
+    <section id="experience" style={{ background: 'rgba(4, 8, 20, 0.6)', position: 'relative' }}>
       <div className="section-container">
         {/* Header */}
         <div className="section-header">
@@ -65,17 +65,18 @@ const Experience = () => {
                   <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '8px' }}>
                     <div
                       style={{
-                        padding: '6px',
-                        borderRadius: '8px',
-                        background: 'rgba(99, 102, 241, 0.15)',
-                        color: 'var(--accent-indigo)',
+                        padding: '8px',
+                        borderRadius: '10px',
+                        background: index === 0 ? 'rgba(0, 212, 255, 0.14)' : 'rgba(255, 26, 60, 0.14)',
+                        border: index === 0 ? '1px solid rgba(0, 212, 255, 0.3)' : '1px solid rgba(255, 26, 60, 0.3)',
+                        color: index === 0 ? '#00d4ff' : '#ff2a4b',
                       }}
                     >
                       <Rocket size={20} />
                     </div>
-                    <h3 style={{ fontSize: '1.4rem', fontWeight: 700 }}>{exp.role}</h3>
+                    <h3 style={{ fontSize: '1.4rem', fontWeight: 700, color: '#ffffff' }}>{exp.role}</h3>
                   </div>
-                  <h4 style={{ color: 'var(--accent-cyan)', fontSize: '1.05rem', fontWeight: 600 }}>
+                  <h4 style={{ color: '#00d4ff', fontSize: '1.05rem', fontWeight: 600 }}>
                     {exp.organization}
                   </h4>
                 </div>
@@ -86,12 +87,13 @@ const Experience = () => {
                       display: 'inline-flex',
                       alignItems: 'center',
                       gap: '6px',
-                      padding: '4px 12px',
+                      padding: '4px 14px',
                       borderRadius: '9999px',
-                      background: 'rgba(255, 255, 255, 0.05)',
-                      border: '1px solid var(--glass-border)',
+                      background: 'rgba(255, 26, 60, 0.1)',
+                      border: '1px solid rgba(255, 26, 60, 0.28)',
                       fontSize: '0.8125rem',
-                      color: 'var(--text-muted)',
+                      color: '#fda4af',
+                      fontWeight: 600,
                     }}
                   >
                     <Calendar size={14} />
@@ -100,14 +102,14 @@ const Experience = () => {
                 </div>
               </div>
 
-              <p style={{ color: 'var(--text-muted)', fontSize: '1rem', lineHeight: 1.6 }}>
+              <p style={{ color: 'var(--text-muted)', fontSize: '1rem', lineHeight: 1.65 }}>
                 {exp.description}
               </p>
 
               <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
                 {exp.achievements.map((item, i) => (
-                  <div key={i} style={{ display: 'flex', alignItems: 'flex-start', gap: '10px', color: 'var(--text-main)', fontSize: '0.9375rem' }}>
-                    <CheckCircle2 size={18} color="var(--accent-emerald)" style={{ marginTop: '2px', flexShrink: 0 }} />
+                  <div key={i} style={{ display: 'flex', alignItems: 'flex-start', gap: '10px', color: '#e2e8f0', fontSize: '0.9375rem' }}>
+                    <CheckCircle2 size={18} color="#00d4ff" style={{ marginTop: '2px', flexShrink: 0 }} />
                     <span>{item}</span>
                   </div>
                 ))}

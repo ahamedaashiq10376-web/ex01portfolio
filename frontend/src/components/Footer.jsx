@@ -9,12 +9,23 @@ const Footer = () => {
   return (
     <footer
       style={{
-        borderTop: '1px solid var(--glass-border)',
-        background: 'rgba(7, 9, 19, 0.95)',
+        borderTop: '1px solid rgba(0, 212, 255, 0.2)',
+        background: 'rgba(2, 4, 10, 0.96)',
         padding: '40px 0',
         position: 'relative',
       }}
     >
+      <div
+        style={{
+          position: 'absolute',
+          top: 0,
+          left: 0,
+          right: 0,
+          height: '1px',
+          background: 'linear-gradient(90deg, transparent, #00d4ff 35%, #ff1a3c 65%, transparent)',
+          opacity: 0.8,
+        }}
+      />
       <div
         style={{
           maxWidth: '1200px',
@@ -34,7 +45,8 @@ const Footer = () => {
               width: '32px',
               height: '32px',
               borderRadius: '8px',
-              background: 'var(--gradient-primary)',
+              background: 'linear-gradient(135deg, #00d4ff 0%, #0f172a 50%, #ff1a3c 100%)',
+              border: '1px solid rgba(255, 255, 255, 0.2)',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
@@ -42,8 +54,8 @@ const Footer = () => {
           >
             <Code2 size={18} color="#ffffff" />
           </div>
-          <span style={{ fontFamily: "'Outfit', sans-serif", fontWeight: 700, fontSize: '1.1rem' }}>
-            S. Ahamed Aashiq
+          <span style={{ fontFamily: "'Orbitron', 'Outfit', sans-serif", fontWeight: 700, fontSize: '1.05rem', color: '#ffffff' }}>
+            S. Ahamed <span style={{ color: '#ff2a4b' }}>Aashiq</span>
           </span>
         </div>
 
@@ -57,8 +69,8 @@ const Footer = () => {
             gap: '6px',
           }}
         >
-          <span>© {new Date().getFullYear()} S. Ahamed Aashiq. Engineered with React & Passion</span>
-          <Heart size={14} color="var(--accent-pink)" fill="var(--accent-pink)" />
+          <span>© {new Date().getFullYear()} S. Ahamed Aashiq. Engineered with React &amp; Passion</span>
+          <Heart size={14} color="#ff1a3c" fill="#ff1a3c" />
         </div>
 
         {/* Back to top button */}
@@ -68,9 +80,9 @@ const Footer = () => {
             display: 'flex',
             alignItems: 'center',
             gap: '8px',
-            background: 'rgba(255, 255, 255, 0.05)',
-            border: '1px solid var(--glass-border)',
-            color: 'var(--text-main)',
+            background: 'rgba(15, 23, 42, 0.72)',
+            border: '1px solid rgba(0, 212, 255, 0.3)',
+            color: '#f8fafc',
             padding: '8px 16px',
             borderRadius: '9999px',
             cursor: 'pointer',
@@ -79,12 +91,12 @@ const Footer = () => {
             transition: 'all 0.2s ease',
           }}
           onMouseEnter={(e) => {
-            e.currentTarget.style.borderColor = 'var(--accent-indigo)';
-            e.currentTarget.style.color = 'var(--accent-cyan)';
+            e.currentTarget.style.borderColor = '#ff1a3c';
+            e.currentTarget.style.color = '#00d4ff';
           }}
           onMouseLeave={(e) => {
-            e.currentTarget.style.borderColor = 'var(--glass-border)';
-            e.currentTarget.style.color = 'var(--text-main)';
+            e.currentTarget.style.borderColor = 'rgba(0, 212, 255, 0.3)';
+            e.currentTarget.style.color = '#f8fafc';
           }}
         >
           <span>Back to Top</span>

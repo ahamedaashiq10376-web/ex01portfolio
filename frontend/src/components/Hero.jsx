@@ -1,4 +1,5 @@
 import React from 'react';
+import { motion } from 'framer-motion';
 import { ArrowRight, Download, Send, Sparkles, Terminal, Code, Database, Cpu } from 'lucide-react';
 import profileImg from '../assets/profile.jpg';
 
@@ -16,31 +17,33 @@ const Hero = () => {
         overflow: 'hidden',
       }}
     >
-      {/* Background Decorative Lighting */}
+      {/* Background Cyberpunk Dual Lighting */}
       <div
         style={{
           position: 'absolute',
-          top: '20%',
-          left: '5%',
-          width: '350px',
-          height: '350px',
-          background: 'rgba(99, 102, 241, 0.15)',
+          top: '18%',
+          left: '4%',
+          width: '380px',
+          height: '380px',
+          background: 'rgba(0, 212, 255, 0.14)',
           borderRadius: '50%',
-          filter: 'blur(90px)',
+          filter: 'blur(110px)',
           zIndex: -1,
+          pointerEvents: 'none',
         }}
       />
       <div
         style={{
           position: 'absolute',
-          bottom: '10%',
-          right: '5%',
-          width: '400px',
-          height: '400px',
-          background: 'rgba(6, 182, 212, 0.12)',
+          bottom: '8%',
+          right: '4%',
+          width: '420px',
+          height: '420px',
+          background: 'rgba(255, 26, 60, 0.14)',
           borderRadius: '50%',
-          filter: 'blur(100px)',
+          filter: 'blur(115px)',
           zIndex: -1,
+          pointerEvents: 'none',
         }}
       />
 
@@ -58,7 +61,12 @@ const Hero = () => {
         className="hero-grid"
       >
         {/* Left Column Text Content */}
-        <div>
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+        >
           {/* Welcome Pill */}
           <div
             style={{
@@ -67,15 +75,19 @@ const Hero = () => {
               gap: '8px',
               padding: '6px 18px',
               borderRadius: '9999px',
-              background: 'rgba(99, 102, 241, 0.1)',
-              border: '1px solid rgba(99, 102, 241, 0.25)',
-              color: 'var(--accent-cyan)',
+              background: 'rgba(0, 212, 255, 0.08)',
+              border: '1px solid rgba(0, 212, 255, 0.32)',
+              color: '#7ee8ff',
+              fontFamily: "'Rajdhani', sans-serif",
               fontSize: '0.875rem',
-              fontWeight: 600,
+              fontWeight: 700,
+              letterSpacing: '0.1em',
+              textTransform: 'uppercase',
               marginBottom: '24px',
+              boxShadow: '0 0 18px rgba(0, 212, 255, 0.14)',
             }}
           >
-            <Sparkles size={16} />
+            <Sparkles size={16} color="#00d4ff" />
             <span>Welcome to my Portfolio</span>
           </div>
 
@@ -84,28 +96,51 @@ const Hero = () => {
             style={{
               fontSize: '3.5rem',
               fontWeight: 800,
-              lineHeight: 1.15,
+              lineHeight: 1.12,
               marginBottom: '16px',
+              color: '#ffffff',
             }}
             className="hero-heading"
           >
-            Hi, I'm <br />
-            <span className="gradient-text">S. Ahamed Aashiq</span>
+            Hi, I&apos;m <br />
+            <span
+              style={{
+                background: 'linear-gradient(180deg, #ffffff 0%, #a5e8ff 100%)',
+                WebkitBackgroundClip: 'text',
+                backgroundClip: 'text',
+                WebkitTextFillColor: 'transparent',
+                filter: 'drop-shadow(0 0 14px rgba(0, 212, 255, 0.45))',
+              }}
+            >
+              S. Ahamed{' '}
+            </span>
+            <span
+              style={{
+                background: 'linear-gradient(180deg, #ff9eb0 0%, #ff1a3c 100%)',
+                WebkitBackgroundClip: 'text',
+                backgroundClip: 'text',
+                WebkitTextFillColor: 'transparent',
+                filter: 'drop-shadow(0 0 14px rgba(255, 26, 60, 0.5))',
+              }}
+            >
+              Aashiq
+            </span>
           </h1>
 
           {/* Role Subtitle */}
           <h2
             style={{
-              fontSize: '1.5rem',
+              fontSize: '1.45rem',
               fontWeight: 600,
               color: 'var(--accent-cyan)',
               marginBottom: '20px',
               display: 'flex',
               alignItems: 'center',
               gap: '10px',
+              textShadow: '0 0 14px rgba(0, 212, 255, 0.32)',
             }}
           >
-            <Terminal size={24} />
+            <Terminal size={24} color="#00d4ff" />
             <span>B.Tech Information Technology Student</span>
           </h2>
 
@@ -113,13 +148,13 @@ const Hero = () => {
           <p
             style={{
               color: 'var(--text-muted)',
-              fontSize: '1.125rem',
-              lineHeight: 1.7,
+              fontSize: '1.1rem',
+              lineHeight: 1.72,
               marginBottom: '36px',
               maxWidth: '580px',
             }}
           >
-            Passionate about Software Development & Full-Stack Technologies. Dedicated to building efficient, high-performance web applications and IoT solutions that solve real-world problems.
+            Passionate about Software Development &amp; Full-Stack Technologies. Dedicated to building efficient, high-performance web applications and IoT solutions that solve real-world problems.
           </p>
 
           {/* Action Buttons */}
@@ -148,17 +183,21 @@ const Hero = () => {
           </div>
 
           {/* Tech Badges Row */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: '16px', flexWrap: 'wrap' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
             <span style={{ color: 'var(--text-dim)', fontSize: '0.875rem', fontWeight: 600 }}>Core Focus:</span>
-            <div className="tech-tag"><Code size={14} color="#0f172a" /> React & Full-Stack</div>
-            <div className="tech-tag"><Terminal size={14} color="#0f172a" /> Java, Python & C</div>
-            <div className="tech-tag"><Database size={14} color="#0f172a" /> Node.js, MongoDB & SQL</div>
-            <div className="tech-tag"><Cpu size={14} color="#0f172a" /> IoT Solutions</div>
+            <div className="tech-tag"><Code size={14} color="#00d4ff" /> React &amp; Full-Stack</div>
+            <div className="tech-tag"><Terminal size={14} color="#ff4d6d" /> Java, Python &amp; C</div>
+            <div className="tech-tag"><Database size={14} color="#00d4ff" /> Node.js, MongoDB &amp; SQL</div>
+            <div className="tech-tag"><Cpu size={14} color="#ff4d6d" /> IoT Solutions</div>
           </div>
-        </div>
+        </motion.div>
 
         {/* Right Column Profile Showcase */}
-        <div
+        <motion.div
+          initial={{ opacity: 0, scale: 0.94 }}
+          whileInView={{ opacity: 1, scale: 1 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.7, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
           style={{
             position: 'relative',
             display: 'flex',
@@ -166,17 +205,21 @@ const Hero = () => {
             alignItems: 'center',
           }}
         >
-          {/* Animated Glow Halo */}
+          {/* Rotating Cyberpunk Dual-Color Halo Ring */}
           <div
+            className="hero-hud-ring"
             style={{
               position: 'absolute',
-              width: '320px',
-              height: '320px',
+              top: '-22px',
+              width: '390px',
+              height: '390px',
               borderRadius: '50%',
-              background: 'rgba(15, 23, 42, 0.06)',
-              filter: 'blur(35px)',
-              opacity: 0.8,
-              animation: 'pulseGlow 4s ease-in-out infinite alternate',
+              background:
+                'conic-gradient(from 0deg, rgba(0, 212, 255, 0.55), transparent 35%, rgba(255, 26, 60, 0.55), transparent 85%, rgba(0, 212, 255, 0.55))',
+              filter: 'blur(26px)',
+              opacity: 0.65,
+              animation: 'heroHudSpin 14s linear infinite',
+              pointerEvents: 'none',
             }}
           />
 
@@ -184,11 +227,12 @@ const Hero = () => {
           <div
             className="glass-card"
             style={{
-              padding: '14px',
+              padding: '12px',
               borderRadius: '26px',
-              background: '#ffffff',
-              border: '1px solid rgba(15, 23, 42, 0.12)',
-              boxShadow: '0 20px 40px -15px rgba(15, 23, 42, 0.12)',
+              background: 'rgba(6, 10, 24, 0.88)',
+              border: '1px solid rgba(0, 212, 255, 0.32)',
+              boxShadow:
+                '-10px 0 36px -10px rgba(0, 212, 255, 0.35), 10px 0 36px -10px rgba(255, 26, 60, 0.35), 0 24px 50px rgba(0, 0, 0, 0.75)',
               position: 'relative',
               zIndex: 2,
               maxWidth: '350px',
@@ -202,6 +246,7 @@ const Hero = () => {
                 borderRadius: '18px',
                 overflow: 'hidden',
                 position: 'relative',
+                border: '1px solid rgba(255, 255, 255, 0.08)',
               }}
             >
               <img
@@ -214,38 +259,50 @@ const Hero = () => {
                   objectPosition: 'top center',
                 }}
               />
+              <div
+                style={{
+                  position: 'absolute',
+                  inset: 0,
+                  background:
+                    'linear-gradient(180deg, transparent 65%, rgba(2, 4, 12, 0.65) 100%)',
+                  pointerEvents: 'none',
+                }}
+              />
             </div>
           </div>
 
           {/* Explicit Name Card Below Profile Picture */}
           <div
+            className="glass-card"
             style={{
               marginTop: '16px',
               textAlign: 'center',
               padding: '14px 24px',
-              background: '#ffffff',
+              background: 'rgba(6, 10, 24, 0.88)',
               borderRadius: '16px',
-              border: '1px solid rgba(15, 23, 42, 0.12)',
-              boxShadow: '0 10px 25px -10px rgba(15, 23, 42, 0.1)',
+              border: '1px solid rgba(255, 26, 60, 0.32)',
+              boxShadow:
+                '-6px 0 24px -8px rgba(0, 212, 255, 0.28), 6px 0 24px -8px rgba(255, 26, 60, 0.28)',
               zIndex: 3,
               maxWidth: '350px',
               width: '100%',
             }}
           >
-            <h3 style={{ fontSize: '1.4rem', fontWeight: 800, color: '#0f172a', margin: 0 }}>
+            <h3 style={{ fontSize: '1.35rem', fontWeight: 800, color: '#ffffff', margin: 0 }}>
               S. Ahamed Aashiq
             </h3>
-            <p style={{ fontSize: '0.875rem', color: '#475569', marginTop: '4px', fontWeight: 600 }}>
+            <p style={{ fontSize: '0.875rem', color: '#00d4ff', marginTop: '4px', fontWeight: 600 }}>
               B.Tech Information Technology Student
             </p>
           </div>
-        </div>
+        </motion.div>
       </div>
 
       <style>{`
-        @keyframes pulseGlow {
-          0% { transform: scale(0.95); opacity: 0.4; }
-          100% { transform: scale(1.08); opacity: 0.75; }
+        @keyframes heroHudSpin {
+          0% { transform: rotate(0deg) scale(0.96); }
+          50% { transform: rotate(180deg) scale(1.04); }
+          100% { transform: rotate(360deg) scale(0.96); }
         }
         @media (max-width: 900px) {
           .hero-grid {
@@ -260,6 +317,10 @@ const Hero = () => {
           }
           .hero-heading {
             font-size: 2.5rem !important;
+          }
+          .hero-hud-ring {
+            width: 300px !important;
+            height: 300px !important;
           }
         }
       `}</style>

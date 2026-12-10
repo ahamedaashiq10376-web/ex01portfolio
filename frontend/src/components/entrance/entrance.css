@@ -1,0 +1,785 @@
+/* ==========================================================================
+   Cyberpunk Entrance Screen — Exact Visual Recreation of RED + BLUE Reference
+   ========================================================================== */
+
+.entrance-root {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  margin: 0;
+  padding: 0;
+  z-index: 9999;
+  overflow: hidden;
+  background: #000000;
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Deep outer black vignette */
+.entrance-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 76% 74% at 50% 45%,
+    transparent 42%,
+    rgba(0, 0, 0, 0.55) 78%,
+    rgba(0, 0, 0, 0.96) 100%
+  );
+  z-index: 5;
+}
+
+/* ==========================================================================
+   Intense Cinematic Smoke Plumes (Bottom-Left Blue / Bottom-Right Red)
+   ========================================================================== */
+.entrance-smoke-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  overflow: hidden;
+}
+
+.entrance-smoke-left-core,
+.entrance-smoke-left-plume,
+.entrance-smoke-right-core,
+.entrance-smoke-right-plume {
+  position: absolute;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  will-change: transform, opacity;
+}
+
+/* Left Electric Blue Smoke */
+.entrance-smoke-left-core {
+  left: -8vw;
+  bottom: 12vh;
+  width: 44vw;
+  height: 52vh;
+  background:
+    radial-gradient(ellipse 62% 48% at 24% 88%, rgba(0, 212, 255, 0.72) 0%, rgba(0, 140, 255, 0.38) 38%, rgba(0, 65, 180, 0.12) 65%, transparent 82%),
+    radial-gradient(ellipse 40% 58% at 14% 64%, rgba(64, 228, 255, 0.42) 0%, rgba(0, 120, 255, 0.14) 55%, transparent 80%);
+  filter: blur(22px);
+  animation: smokeBillowLeft 10s ease-in-out infinite alternate;
+}
+
+.entrance-smoke-left-plume {
+  left: -4vw;
+  bottom: 14vh;
+  width: 36vw;
+  height: 68vh;
+  background:
+    radial-gradient(ellipse 46% 36% at 16% 78%, rgba(125, 240, 255, 0.44) 0%, transparent 66%),
+    radial-gradient(ellipse 32% 48% at 10% 48%, rgba(0, 180, 255, 0.28) 0%, transparent 70%),
+    radial-gradient(ellipse 28% 34% at 26% 62%, rgba(0, 130, 255, 0.22) 0%, transparent 68%);
+  filter: blur(14px);
+  animation: smokePlumeRiseLeft 12s ease-in-out infinite alternate;
+}
+
+/* Right Neon Red Smoke */
+.entrance-smoke-right-core {
+  right: -8vw;
+  bottom: 12vh;
+  width: 44vw;
+  height: 52vh;
+  background:
+    radial-gradient(ellipse 62% 48% at 76% 88%, rgba(255, 20, 48, 0.75) 0%, rgba(210, 0, 32, 0.4) 38%, rgba(120, 0, 18, 0.14) 65%, transparent 82%),
+    radial-gradient(ellipse 40% 58% at 86% 64%, rgba(255, 62, 85, 0.44) 0%, rgba(200, 0, 30, 0.15) 55%, transparent 80%);
+  filter: blur(22px);
+  animation: smokeBillowRight 10.5s ease-in-out infinite alternate;
+}
+
+.entrance-smoke-right-plume {
+  right: -4vw;
+  bottom: 14vh;
+  width: 36vw;
+  height: 68vh;
+  background:
+    radial-gradient(ellipse 46% 36% at 84% 78%, rgba(255, 92, 112, 0.44) 0%, transparent 66%),
+    radial-gradient(ellipse 32% 48% at 90% 48%, rgba(255, 16, 48, 0.3) 0%, transparent 70%),
+    radial-gradient(ellipse 28% 34% at 74% 62%, rgba(220, 0, 34, 0.24) 0%, transparent 68%);
+  filter: blur(14px);
+  animation: smokePlumeRiseRight 12.5s ease-in-out infinite alternate;
+}
+
+/* ==========================================================================
+   Subtle Glowing Light Streaks
+   ========================================================================== */
+.entrance-streak {
+  position: absolute;
+  height: 1.5px;
+  border-radius: 999px;
+  pointer-events: none;
+  z-index: 3;
+  will-change: transform, opacity;
+}
+
+.entrance-streak-blue {
+  background: linear-gradient(90deg, transparent 0%, rgba(0, 212, 255, 0.85) 55%, #e6fbff 86%, transparent 100%);
+  box-shadow: 0 0 12px rgba(0, 212, 255, 0.85), 0 0 24px rgba(0, 145, 255, 0.45);
+}
+
+.entrance-streak-red {
+  background: linear-gradient(90deg, transparent 0%, #ffe6ea 14%, rgba(255, 22, 56, 0.9) 45%, transparent 100%);
+  box-shadow: 0 0 12px rgba(255, 22, 56, 0.9), 0 0 24px rgba(255, 0, 42, 0.45);
+}
+
+/* ==========================================================================
+   Wet Reflective Dark Floor & Blue-to-Red Horizon Light Line (Bottom 16%)
+   ========================================================================== */
+.entrance-horizon-bloom {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(max(16vh, 108px) - 18px);
+  height: 36px;
+  pointer-events: none;
+  z-index: 4;
+  background: linear-gradient(
+    90deg,
+    rgba(0, 175, 255, 0.42) 0%,
+    rgba(0, 212, 255, 0.72) 22%,
+    rgba(130, 238, 255, 0.52) 38%,
+    rgba(40, 20, 60, 0.16) 50%,
+    rgba(255, 115, 138, 0.54) 62%,
+    rgba(255, 22, 54, 0.76) 78%,
+    rgba(255, 14, 42, 0.44) 100%
+  );
+  filter: blur(14px);
+}
+
+.entrance-horizon-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: max(16vh, 108px);
+  height: 2px;
+  pointer-events: none;
+  z-index: 6;
+  background: linear-gradient(
+    90deg,
+    rgba(0, 180, 255, 0.4) 0%,
+    #38e8ff 18%,
+    #ffffff 36%,
+    rgba(140, 160, 210, 0.35) 50%,
+    #ffd1d9 64%,
+    #ff1e42 82%,
+    rgba(255, 18, 48, 0.45) 100%
+  );
+  box-shadow:
+    0 0 10px rgba(0, 212, 255, 0.8),
+    0 0 18px rgba(255, 22, 56, 0.8);
+}
+
+.entrance-floor-area {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: max(16vh, 108px);
+  pointer-events: none;
+  z-index: 5;
+  overflow: hidden;
+  background: linear-gradient(
+    to bottom,
+    #03060f 0%,
+    #020308 52%,
+    #000000 100%
+  );
+}
+
+/* Vertical glossy reflections & horizontal wet surface ripples */
+.entrance-floor-reflections {
+  position: absolute;
+  inset: 0;
+  background:
+    /* Specular vertical pools reflecting left smoke/ring and right smoke/ring */
+    radial-gradient(ellipse 22% 130% at 14% 0%, rgba(0, 212, 255, 0.65) 0%, rgba(0, 145, 255, 0.25) 45%, transparent 80%),
+    radial-gradient(ellipse 14% 145% at 37% 0%, rgba(125, 240, 255, 0.52) 0%, rgba(0, 180, 255, 0.16) 52%, transparent 82%),
+    radial-gradient(ellipse 14% 145% at 63% 0%, rgba(255, 42, 72, 0.56) 0%, rgba(210, 0, 32, 0.18) 52%, transparent 82%),
+    radial-gradient(ellipse 22% 130% at 86% 0%, rgba(255, 20, 52, 0.7) 0%, rgba(190, 0, 28, 0.26) 45%, transparent 80%);
+  filter: blur(5px);
+}
+
+.entrance-floor-ripples {
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(0, 0, 0, 0.52) 0px,
+      rgba(0, 0, 0, 0.52) 3px,
+      transparent 3px,
+      transparent 10px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.025) 0px,
+      rgba(255, 255, 255, 0.025) 1px,
+      transparent 1px,
+      transparent 5px
+    );
+  opacity: 0.78;
+}
+
+/* ==========================================================================
+   Center Stage & Exact Vertical Composition
+   ========================================================================== */
+.entrance-stage {
+  position: relative;
+  z-index: 8;
+  width: 100%;
+  max-width: 1360px;
+  padding: 0 24px 10vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+/* Top Tagline: ———— WELCOME TO MY PORTFOLIO ———— */
+.entrance-welcome-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 10px;
+}
+
+.entrance-welcome-line {
+  width: clamp(32px, 5vw, 64px);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(226, 232, 240, 0.85), transparent);
+  opacity: 0.7;
+}
+
+.entrance-welcome-text {
+  font-family: 'Plus Jakarta Sans', 'Rajdhani', sans-serif;
+  font-size: clamp(0.66rem, 0.95vw, 0.84rem);
+  font-weight: 500;
+  letter-spacing: 0.42em;
+  padding-left: 0.42em;
+  text-transform: uppercase;
+  color: rgba(241, 245, 249, 0.92);
+  text-shadow: 0 0 12px rgba(255, 255, 255, 0.25);
+}
+
+/* Main Title Wrapper & Horizontal Laser Beam */
+.entrance-title-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 2px 0;
+}
+
+.entrance-main-title {
+  font-family: 'Orbitron', sans-serif;
+  font-size: clamp(1.9rem, 5.8vw, 5.25rem);
+  font-weight: 900;
+  font-style: italic;
+  line-height: 1.04;
+  letter-spacing: 0.045em;
+  text-transform: uppercase;
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.34em;
+  white-space: nowrap;
+  margin: 0;
+  position: relative;
+  z-index: 3;
+}
+
+/* S. AHAMED — Metallic White with Electric Blue Glow */
+.entrance-title-blue {
+  display: inline-block;
+  background: linear-gradient(
+    180deg,
+    #ffffff 0%,
+    #f5fbff 42%,
+    #bde9ff 72%,
+    #63d2ff 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter:
+    drop-shadow(0 0 3px rgba(255, 255, 255, 0.88))
+    drop-shadow(0 0 14px rgba(0, 208, 255, 0.92))
+    drop-shadow(0 0 34px rgba(0, 145, 255, 0.7));
+}
+
+/* AASHIQ — Metallic White/Red with Bright Neon Red Outline & Glow */
+.entrance-title-red {
+  display: inline-block;
+  background: linear-gradient(
+    180deg,
+    #ffe6ea 0%,
+    #ff4d6d 38%,
+    #c80024 76%,
+    #ff2a4b 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: 1.5px rgba(255, 82, 108, 0.95);
+  filter:
+    drop-shadow(0 0 4px rgba(255, 196, 206, 0.8))
+    drop-shadow(0 0 16px rgba(255, 20, 52, 0.95))
+    drop-shadow(0 0 38px rgba(255, 0, 38, 0.72));
+}
+
+/* Full-width Horizontal Laser Beam slicing through the lower-middle of the title */
+.entrance-laser-beam {
+  position: absolute;
+  left: -12vw;
+  right: -12vw;
+  top: 60%;
+  height: 2px;
+  transform: translateY(-50%);
+  pointer-events: none;
+  z-index: 4;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(0, 195, 255, 0.9) 14%,
+    #b6f4ff 28%,
+    rgba(255, 255, 255, 0.95) 50%,
+    #ffb4c0 72%,
+    rgba(255, 20, 52, 0.92) 86%,
+    transparent 100%
+  );
+  box-shadow:
+    0 0 10px rgba(255, 255, 255, 0.78),
+    0 0 24px rgba(0, 212, 255, 0.65),
+    0 0 24px rgba(255, 20, 52, 0.65);
+}
+
+.entrance-laser-flare {
+  position: absolute;
+  top: 60%;
+  left: 0;
+  width: 220px;
+  height: 16px;
+  transform: translateY(-50%);
+  pointer-events: none;
+  z-index: 5;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(255, 255, 255, 0.98) 0%,
+    rgba(110, 235, 255, 0.6) 35%,
+    rgba(255, 42, 75, 0.5) 65%,
+    transparent 82%
+  );
+  filter: blur(2px);
+  animation: laserSweep 4.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+/* Intense Left Blue & Right Red Optical Flare Hotspots */
+.entrance-title-flare-left {
+  position: absolute;
+  left: max(6%, 12px);
+  top: 60%;
+  width: 140px;
+  height: 30px;
+  transform: translateY(-50%);
+  pointer-events: none;
+  z-index: 4;
+  background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.98) 0%, rgba(0, 212, 255, 0.85) 34%, transparent 74%);
+  filter: blur(4px);
+}
+
+.entrance-title-flare-right {
+  position: absolute;
+  right: max(6%, 12px);
+  top: 60%;
+  width: 140px;
+  height: 30px;
+  transform: translateY(-50%);
+  pointer-events: none;
+  z-index: 4;
+  background: radial-gradient(ellipse at center, rgba(255, 224, 230, 0.95) 0%, rgba(255, 20, 52, 0.88) 34%, transparent 74%);
+  filter: blur(4px);
+}
+
+/* ==========================================================================
+   Subtitle: PORTFOLIO + Thin Blue & Red Neon Lines on Both Sides
+   ========================================================================== */
+.entrance-portfolio-label {
+  margin-top: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  font-family: 'Outfit', 'Rajdhani', sans-serif;
+  font-size: clamp(1rem, 2.05vw, 1.55rem);
+  font-weight: 500;
+  font-style: italic;
+  letter-spacing: 0.65em;
+  padding-left: 0.65em;
+  color: #ffffff;
+  text-shadow: 0 0 14px rgba(255, 255, 255, 0.45);
+}
+
+.entrance-divider-blue {
+  width: clamp(54px, 10vw, 155px);
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent 0%, #00d4ff 55%, #ffffff 100%);
+  box-shadow: 0 0 10px rgba(0, 212, 255, 0.85), 0 0 20px rgba(0, 145, 255, 0.45);
+}
+
+.entrance-divider-red {
+  width: clamp(54px, 10vw, 155px);
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #ffffff 0%, #ff1e42 45%, transparent 100%);
+  box-shadow: 0 0 10px rgba(255, 24, 58, 0.9), 0 0 20px rgba(255, 0, 42, 0.45);
+}
+
+/* Description Line */
+.entrance-roles {
+  margin-top: 16px;
+  font-family: 'Plus Jakarta Sans', 'Rajdhani', sans-serif;
+  font-size: clamp(0.86rem, 1.3vw, 1.08rem);
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  color: rgba(255, 255, 255, 0.92);
+  text-shadow: 0 0 12px rgba(255, 255, 255, 0.22);
+}
+
+.entrance-roles-sep {
+  margin: 0 12px;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* ==========================================================================
+   Hexagonal Enter Portfolio Button (SVG Precision Neon Frame)
+   ========================================================================== */
+.entrance-cta-wrap {
+  margin-top: 34px;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.entrance-cta-glow-left {
+  position: absolute;
+  left: -26px;
+  top: 50%;
+  width: 58%;
+  height: 150%;
+  transform: translateY(-50%);
+  background: radial-gradient(circle at 32% 50%, rgba(0, 212, 255, 0.65) 0%, rgba(0, 130, 255, 0.22) 48%, transparent 74%);
+  filter: blur(20px);
+  pointer-events: none;
+  transition: transform 0.32s ease, opacity 0.32s ease;
+}
+
+.entrance-cta-glow-right {
+  position: absolute;
+  right: -26px;
+  top: 50%;
+  width: 58%;
+  height: 150%;
+  transform: translateY(-50%);
+  background: radial-gradient(circle at 68% 50%, rgba(255, 20, 52, 0.68) 0%, rgba(220, 0, 34, 0.22) 48%, transparent 74%);
+  filter: blur(20px);
+  pointer-events: none;
+  transition: transform 0.32s ease, opacity 0.32s ease;
+}
+
+.entrance-cta-btn {
+  position: relative;
+  width: 318px;
+  height: 58px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  outline: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.entrance-cta-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.entrance-cta-content {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  color: #ffffff;
+  font-family: 'Rajdhani', 'Outfit', sans-serif;
+  font-size: 1.02rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.35);
+}
+
+.entrance-cta-arrow {
+  display: inline-flex;
+  color: #ffffff;
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), color 0.26s ease;
+}
+
+.entrance-cta-wrap:hover .entrance-cta-glow-left,
+.entrance-cta-wrap:focus-within .entrance-cta-glow-left {
+  transform: translateY(-50%) scale(1.24);
+}
+
+.entrance-cta-wrap:hover .entrance-cta-glow-right,
+.entrance-cta-wrap:focus-within .entrance-cta-glow-right {
+  transform: translateY(-50%) scale(1.24);
+}
+
+.entrance-cta-btn:hover {
+  transform: translateY(-2px) scale(1.03);
+}
+
+.entrance-cta-btn:hover .entrance-cta-arrow {
+  transform: translateX(6px);
+  color: #8cecff;
+}
+
+.entrance-cta-btn:active {
+  transform: scale(0.97);
+}
+
+.entrance-cta-btn:focus-visible {
+  outline: 2px solid #00d4ff;
+  outline-offset: 6px;
+}
+
+/* ==========================================================================
+   Bottom Scroll Down Cue (Centered on Reflective Floor)
+   ========================================================================== */
+.entrance-scroll-cue {
+  position: absolute;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 8;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: rgba(255, 255, 255, 0.9);
+  padding: 4px 14px;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.entrance-scroll-cue:hover {
+  opacity: 1;
+  transform: translateX(-50%) translateY(-2px);
+}
+
+.entrance-scroll-label {
+  font-family: 'Plus Jakarta Sans', 'Rajdhani', sans-serif;
+  font-size: 0.66rem;
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  padding-left: 0.28em;
+  text-transform: uppercase;
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+}
+
+.entrance-mouse-icon {
+  width: 19px;
+  height: 30px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(255, 255, 255, 0.82);
+  display: flex;
+  justify-content: center;
+  padding-top: 6px;
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.16);
+}
+
+.entrance-mouse-wheel {
+  width: 2px;
+  height: 6px;
+  border-radius: 999px;
+  background: #ffffff;
+  animation: mouseWheelPulse 1.7s ease-in-out infinite;
+}
+
+.entrance-scroll-chevron {
+  opacity: 0.85;
+  margin-top: -1px;
+  animation: chevronBounce 1.7s ease-in-out infinite;
+}
+
+/* Warp Light-Flash Overlay on Exit */
+.entrance-flash-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 10000;
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(255, 255, 255, 0.98) 0%,
+    rgba(130, 240, 255, 0.82) 30%,
+    rgba(255, 32, 68, 0.55) 62%,
+    rgba(2, 4, 12, 0.96) 100%
+  );
+}
+
+/* ==========================================================================
+   Keyframes
+   ========================================================================== */
+@keyframes smokeBillowLeft {
+  0% { transform: translate3d(-2%, 2%, 0) scale(1); opacity: 0.86; }
+  50% { transform: translate3d(3%, -3%, 0) scale(1.06); opacity: 1; }
+  100% { transform: translate3d(-1%, 3%, 0) scale(1.02); opacity: 0.9; }
+}
+
+@keyframes smokeBillowRight {
+  0% { transform: translate3d(2%, 2%, 0) scale(1); opacity: 0.88; }
+  50% { transform: translate3d(-3%, -3%, 0) scale(1.06); opacity: 1; }
+  100% { transform: translate3d(1%, 3%, 0) scale(1.02); opacity: 0.9; }
+}
+
+@keyframes smokePlumeRiseLeft {
+  0% { transform: translate3d(0, 2%, 0) scale(0.98); opacity: 0.72; }
+  100% { transform: translate3d(2%, -4%, 0) scale(1.08); opacity: 0.95; }
+}
+
+@keyframes smokePlumeRiseRight {
+  0% { transform: translate3d(0, 2%, 0) scale(0.98); opacity: 0.72; }
+  100% { transform: translate3d(-2%, -4%, 0) scale(1.08); opacity: 0.95; }
+}
+
+@keyframes laserSweep {
+  0% { left: -18%; opacity: 0; }
+  14% { opacity: 1; }
+  58% { left: 95%; opacity: 0.95; }
+  70% { opacity: 0; }
+  100% { left: 105%; opacity: 0; }
+}
+
+@keyframes mouseWheelPulse {
+  0%, 100% { transform: translateY(0); opacity: 1; }
+  60% { transform: translateY(6px); opacity: 0.25; }
+}
+
+@keyframes chevronBounce {
+  0%, 100% { transform: translateY(0); opacity: 0.75; }
+  50% { transform: translateY(4px); opacity: 1; }
+}
+
+/* ==========================================================================
+   Responsive Adjustments (Tablet & Mobile)
+   ========================================================================== */
+@media (max-width: 768px) {
+  .entrance-stage {
+    padding: 0 16px 11vh;
+  }
+
+  .entrance-welcome-row {
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+
+  .entrance-welcome-text {
+    letter-spacing: 0.24em;
+    padding-left: 0.24em;
+  }
+
+  .entrance-main-title {
+    font-size: clamp(1.45rem, 6.8vw, 2.5rem);
+    gap: 0.25em;
+  }
+
+  .entrance-portfolio-label {
+    letter-spacing: 0.42em;
+    padding-left: 0.42em;
+    gap: 12px;
+  }
+
+  .entrance-roles {
+    letter-spacing: 0.06em;
+    line-height: 1.5;
+  }
+
+  .entrance-roles-sep {
+    margin: 0 7px;
+  }
+
+  .entrance-cta-wrap {
+    margin-top: 26px;
+  }
+
+  .entrance-cta-btn {
+    width: 262px;
+    height: 50px;
+  }
+
+  .entrance-cta-content {
+    font-size: 0.9rem;
+    letter-spacing: 0.12em;
+    gap: 12px;
+  }
+
+  .entrance-floor-area {
+    height: max(14vh, 88px);
+  }
+
+  .entrance-horizon-line {
+    bottom: max(14vh, 88px);
+  }
+
+  .entrance-horizon-bloom {
+    bottom: calc(max(14vh, 88px) - 18px);
+  }
+
+  .entrance-scroll-cue {
+    bottom: 10px;
+  }
+}
+
+@media (max-width: 480px) {
+  .entrance-main-title {
+    white-space: normal;
+    flex-wrap: wrap;
+    font-size: clamp(1.65rem, 8.2vw, 2.2rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .entrance-smoke-left-core,
+  .entrance-smoke-left-plume,
+  .entrance-smoke-right-core,
+  .entrance-smoke-right-plume,
+  .entrance-laser-flare,
+  .entrance-mouse-wheel,
+  .entrance-scroll-chevron {
+    animation: none !important;
+  }
+}

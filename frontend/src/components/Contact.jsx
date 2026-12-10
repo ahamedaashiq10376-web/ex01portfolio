@@ -1,21 +1,69 @@
-import React, { useState } from 'react';
-import { Phone, Mail, FileText, Send, Copy, Check, User, MessageSquare, MapPin } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import {
+  Phone,
+  Mail,
+  FileText,
+  Send,
+  Copy,
+  Check,
+  User,
+  MapPin,
+  Briefcase,
+  AlertCircle,
+} from 'lucide-react';
+
+const API_BASE_URL = (import.meta.env.VITE_API_URL || '').replace(/\/$/, '');
+
+const INITIAL_CONTACT_FORM = {
+  name: '',
+  email: '',
+  subject: '',
+  message: '',
+};
+
+const INITIAL_HIRE_FORM = {
+  recruiterName: '',
+  companyName: '',
+  email: '',
+  jobRole: '',
+  message: '',
+};
 
 const Contact = () => {
   const [copiedField, setCopiedField] = useState(null);
+  const [inquiryMode, setInquiryMode] = useState('contact'); // 'contact' | 'hire'
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [formSubmitted, setFormSubmitted] = useState(false);
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    subject: '',
-    message: '',
-  });
+  const [submitMessage, setSubmitMessage] = useState('');
+  const [submitError, setSubmitError] = useState('');
+
+  const [formData, setFormData] = useState(INITIAL_CONTACT_FORM);
+  const [hireData, setHireData] = useState(INITIAL_HIRE_FORM);
 
   const contactDetails = {
     name: 'S. Ahamed Aashiq',
-    phone: '6381038456',
+    phoneHref: '+916381038456',
+    phoneDisplay: '+91 63810 38456',
     email: 'ahamedaashiq10376@mountzion.ac.in',
     location: 'Mount Zion College of Engineering and Technology, Tamil Nadu, India',
+  };
+
+  useEffect(() => {
+    const handleModeEvent = (event) => {
+      const nextMode = event?.detail === 'hire' ? 'hire' : 'contact';
+      setInquiryMode(nextMode);
+      setFormSubmitted(false);
+      setSubmitError('');
+    };
+
+    window.addEventListener('portfolio:inquiry-mode', handleModeEvent);
+    return () => window.removeEventListener('portfolio:inquiry-mode', handleModeEvent);
+  }, []);
+
+  const switchMode = (nextMode) => {
+    setInquiryMode(nextMode);
+    setFormSubmitted(false);
+    setSubmitError('');
   };
 
   const handleCopy = (text, type) => {
@@ -24,15 +72,69 @@ const Contact = () => {
     setTimeout(() => setCopiedField(null), 2500);
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!formData.name || !formData.email || !formData.message) return;
-    setFormSubmitted(true);
-    setTimeout(() => {
-      setFormSubmitted(false);
-      setFormData({ name: '', email: '', subject: '', message: '' });
-    }, 4000);
+    if (isSubmitting) return;
+
+    setSubmitError('');
+    const isHire = inquiryMode === 'hire';
+
+    if (isHire) {
+      if (!hireData.recruiterName || !hireData.companyName || !hireData.email || !hireData.jobRole || !hireData.message) {
+        setSubmitError('Please fill in all required hiring enquiry fields.');
+        return;
+      }
+    } else if (!formData.name || !formData.email || !formData.message) {
+      setSubmitError('Please fill in your name, email address, and message.');
+      return;
+    }
+
+    setIsSubmitting(true);
+
+    try {
+      const endpoint = isHire ? `${API_BASE_URL}/api/hire` : `${API_BASE_URL}/api/contact`;
+      const payload = isHire ? hireData : formData;
+
+      const response = await fetch(endpoint, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(payload),
+      });
+
+      const result = await response.json().catch(() => ({}));
+
+      if (!response.ok || !result.success) {
+        throw new Error(result.message || 'Unable to submit your request right now. Please try again.');
+      }
+
+      setSubmitMessage(
+        result.message ||
+          (isHire
+            ? 'Thank you! Your hiring enquiry has been submitted successfully.'
+            : 'Thank you! Your message has been received and saved successfully.')
+      );
+      setFormSubmitted(true);
+
+      if (isHire) {
+        setHireData(INITIAL_HIRE_FORM);
+      } else {
+        setFormData(INITIAL_CONTACT_FORM);
+      }
+
+      setTimeout(() => {
+        setFormSubmitted(false);
+        setSubmitMessage('');
+      }, 5000);
+    } catch (error) {
+      setSubmitError(error.message || 'Network error while connecting to the server.');
+    } finally {
+      setIsSubmitting(false);
+    }
   };
+
+  const isHireMode = inquiryMode === 'hire';
 
   return (
     <section id="contact" style={{ position: 'relative' }}>
@@ -64,7 +166,7 @@ const Contact = () => {
           <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
             {/* Direct Details Card */}
             <div className="glass-card" style={{ padding: '32px' }}>
-              <h3 style={{ fontSize: '1.4rem', fontWeight: 700, marginBottom: '24px', color: '#0f172a' }}>
+              <h3 style={{ fontSize: '1.4rem', fontWeight: 700, marginBottom: '24px', color: '#ffffff' }}>
                 Contact Information
               </h3>
 
@@ -76,104 +178,121 @@ const Contact = () => {
                       width: '46px',
                       height: '46px',
                       borderRadius: '12px',
-                      background: 'rgba(15, 23, 42, 0.08)',
-                      border: '1px solid rgba(15, 23, 42, 0.15)',
+                      background: 'rgba(0, 212, 255, 0.12)',
+                      border: '1px solid rgba(0, 212, 255, 0.3)',
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center',
                     }}
                   >
-                    <User size={22} color="#0f172a" />
+                    <User size={22} color="#00d4ff" />
                   </div>
                   <div>
                     <div style={{ fontSize: '0.8125rem', color: 'var(--text-dim)', fontWeight: 600 }}>Full Name</div>
-                    <div style={{ fontSize: '1.1rem', fontWeight: 700, color: '#0f172a' }}>{contactDetails.name}</div>
+                    <div style={{ fontSize: '1.1rem', fontWeight: 700, color: '#ffffff' }}>{contactDetails.name}</div>
                   </div>
                 </div>
 
                 {/* Phone */}
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '10px' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
-                    <div
+                    <a
+                      href={`tel:${contactDetails.phoneHref}`}
+                      aria-label={`Call ${contactDetails.phoneDisplay}`}
+                      className="contact-icon-link"
                       style={{
                         width: '46px',
                         height: '46px',
                         borderRadius: '12px',
-                        background: 'rgba(6, 182, 212, 0.12)',
-                        border: '1px solid rgba(6, 182, 212, 0.3)',
+                        background: 'rgba(0, 212, 255, 0.12)',
+                        border: '1px solid rgba(0, 212, 255, 0.3)',
                         display: 'flex',
                         alignItems: 'center',
                         justifyContent: 'center',
+                        flexShrink: 0,
                       }}
                     >
-                      <Phone size={22} color="var(--accent-cyan)" />
-                    </div>
+                      <Phone size={22} color="#00d4ff" />
+                    </a>
                     <div>
                       <div style={{ fontSize: '0.8125rem', color: 'var(--text-dim)', fontWeight: 600 }}>Phone Number</div>
                       <a
-                        href={`tel:${contactDetails.phone}`}
-                        style={{ fontSize: '1.05rem', fontWeight: 700, color: 'var(--accent-cyan)', textDecoration: 'none' }}
+                        href={`tel:${contactDetails.phoneHref}`}
+                        className="contact-tel-link"
+                        style={{ fontSize: '1.05rem', fontWeight: 700 }}
+                        aria-label={`Call ${contactDetails.phoneDisplay}`}
                       >
-                        📱 {contactDetails.phone}
+                        {contactDetails.phoneDisplay}
                       </a>
                     </div>
                   </div>
                   <button
-                    onClick={() => handleCopy(contactDetails.phone, 'phone')}
+                    type="button"
+                    onClick={() => handleCopy(contactDetails.phoneHref, 'phone')}
                     style={{
-                      background: 'rgba(255,255,255,0.05)',
-                      border: '1px solid var(--glass-border)',
-                      color: 'var(--text-muted)',
+                      background: 'rgba(15, 23, 42, 0.7)',
+                      border: '1px solid rgba(0, 212, 255, 0.25)',
+                      color: '#cbd5e1',
                       padding: '8px',
                       borderRadius: '8px',
                       cursor: 'pointer',
+                      flexShrink: 0,
                     }}
                     title="Copy Phone Number"
+                    aria-label="Copy Phone Number"
                   >
-                    {copiedField === 'phone' ? <Check size={18} color="var(--accent-emerald)" /> : <Copy size={18} />}
+                    {copiedField === 'phone' ? <Check size={18} color="#00d4ff" /> : <Copy size={18} />}
                   </button>
                 </div>
 
                 {/* Email */}
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '10px' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
-                    <div
+                    <a
+                      href={`mailto:${contactDetails.email}`}
+                      aria-label={`Email ${contactDetails.email}`}
+                      className="contact-icon-link contact-icon-link-red"
                       style={{
                         width: '46px',
                         height: '46px',
                         borderRadius: '12px',
-                        background: 'rgba(168, 85, 247, 0.12)',
-                        border: '1px solid rgba(168, 85, 247, 0.3)',
+                        background: 'rgba(255, 26, 60, 0.12)',
+                        border: '1px solid rgba(255, 26, 60, 0.32)',
                         display: 'flex',
                         alignItems: 'center',
                         justifyContent: 'center',
+                        flexShrink: 0,
                       }}
                     >
-                      <Mail size={22} color="var(--accent-purple)" />
-                    </div>
+                      <Mail size={22} color="#ff2a4b" />
+                    </a>
                     <div>
                       <div style={{ fontSize: '0.8125rem', color: 'var(--text-dim)', fontWeight: 600 }}>Email Address</div>
                       <a
                         href={`mailto:${contactDetails.email}`}
-                        style={{ fontSize: '0.95rem', fontWeight: 700, color: 'var(--accent-purple)', textDecoration: 'none', wordBreak: 'break-all' }}
+                        className="contact-mail-link"
+                        style={{ fontSize: '0.95rem', fontWeight: 700, wordBreak: 'break-all' }}
                       >
-                        📧 {contactDetails.email}
+                        {contactDetails.email}
                       </a>
                     </div>
                   </div>
                   <button
+                    type="button"
                     onClick={() => handleCopy(contactDetails.email, 'email')}
                     style={{
-                      background: 'rgba(255,255,255,0.05)',
-                      border: '1px solid var(--glass-border)',
-                      color: 'var(--text-muted)',
+                      background: 'rgba(15, 23, 42, 0.7)',
+                      border: '1px solid rgba(255, 26, 60, 0.28)',
+                      color: '#cbd5e1',
                       padding: '8px',
                       borderRadius: '8px',
                       cursor: 'pointer',
+                      flexShrink: 0,
                     }}
                     title="Copy Email"
+                    aria-label="Copy Email Address"
                   >
-                    {copiedField === 'email' ? <Check size={18} color="var(--accent-emerald)" /> : <Copy size={18} />}
+                    {copiedField === 'email' ? <Check size={18} color="#00d4ff" /> : <Copy size={18} />}
                   </button>
                 </div>
 
@@ -184,14 +303,15 @@ const Contact = () => {
                       width: '46px',
                       height: '46px',
                       borderRadius: '12px',
-                      background: 'rgba(16, 185, 129, 0.12)',
-                      border: '1px solid rgba(16, 185, 129, 0.3)',
+                      background: 'rgba(0, 212, 255, 0.12)',
+                      border: '1px solid rgba(0, 212, 255, 0.3)',
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center',
+                      flexShrink: 0,
                     }}
                   >
-                    <MapPin size={22} color="var(--accent-emerald)" />
+                    <MapPin size={22} color="#00d4ff" />
                   </div>
                   <div>
                     <div style={{ fontSize: '0.8125rem', color: 'var(--text-dim)', fontWeight: 600 }}>Institution</div>
@@ -208,8 +328,8 @@ const Contact = () => {
               className="glass-card"
               style={{
                 padding: '28px',
-                background: 'linear-gradient(135deg, rgba(99, 102, 241, 0.15) 0%, rgba(6, 182, 212, 0.1) 100%)',
-                border: '1px solid rgba(99, 102, 241, 0.3)',
+                background: 'linear-gradient(135deg, rgba(0, 212, 255, 0.12) 0%, rgba(7, 11, 24, 0.88) 50%, rgba(255, 26, 60, 0.12) 100%)',
+                border: '1px solid rgba(0, 212, 255, 0.28)',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'space-between',
@@ -219,11 +339,11 @@ const Contact = () => {
             >
               <div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '6px' }}>
-                  <FileText size={20} color="var(--accent-cyan)" />
-                  <h4 style={{ fontSize: '1.15rem', fontWeight: 700, color: '#0f172a' }}>📄 Resume</h4>
+                  <FileText size={20} color="#00d4ff" />
+                  <h4 style={{ fontSize: '1.15rem', fontWeight: 700, color: '#ffffff' }}>📄 Resume</h4>
                 </div>
                 <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem' }}>
-                  Want to know more about my academic & practical background?
+                  Want to know more about my academic &amp; practical background?
                 </p>
               </div>
 
@@ -238,36 +358,204 @@ const Contact = () => {
             </div>
           </div>
 
-          {/* Right Column: Send Message Form */}
+          {/* Right Column: Send Message / Hire Me Form */}
           <div className="glass-card" style={{ padding: '36px' }}>
-            <h3 style={{ fontSize: '1.4rem', fontWeight: 700, marginBottom: '8px', color: '#0f172a' }}>
-              Send Me a Message
+            {/* Mode Switcher Tabs */}
+            <div
+              style={{
+                display: 'grid',
+                gridTemplateColumns: '1fr 1fr',
+                gap: '10px',
+                padding: '6px',
+                borderRadius: '12px',
+                background: 'rgba(2, 6, 18, 0.85)',
+                border: '1px solid rgba(0, 212, 255, 0.2)',
+                marginBottom: '22px',
+              }}
+            >
+              <button
+                type="button"
+                onClick={() => switchMode('contact')}
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  gap: '8px',
+                  padding: '10px 14px',
+                  borderRadius: '9px',
+                  border: !isHireMode ? '1px solid rgba(0, 212, 255, 0.5)' : '1px solid transparent',
+                  background: !isHireMode ? 'rgba(0, 212, 255, 0.14)' : 'transparent',
+                  color: !isHireMode ? '#7ee8ff' : '#94a3b8',
+                  fontWeight: 600,
+                  fontSize: '0.9rem',
+                  cursor: 'pointer',
+                  transition: 'all 0.2s ease',
+                }}
+              >
+                <Mail size={16} />
+                <span>General Contact</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => switchMode('hire')}
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  gap: '8px',
+                  padding: '10px 14px',
+                  borderRadius: '9px',
+                  border: isHireMode ? '1px solid rgba(255, 26, 60, 0.55)' : '1px solid transparent',
+                  background: isHireMode ? 'rgba(255, 26, 60, 0.16)' : 'transparent',
+                  color: isHireMode ? '#ff8ca0' : '#94a3b8',
+                  fontWeight: 600,
+                  fontSize: '0.9rem',
+                  cursor: 'pointer',
+                  transition: 'all 0.2s ease',
+                }}
+              >
+                <Briefcase size={16} />
+                <span>Hire Me Enquiry</span>
+              </button>
+            </div>
+
+            <h3 style={{ fontSize: '1.4rem', fontWeight: 700, marginBottom: '8px', color: '#ffffff' }}>
+              {isHireMode ? 'Hiring & Recruitment Enquiry' : 'Send Me a Message'}
             </h3>
             <p style={{ color: 'var(--text-muted)', fontSize: '0.95rem', marginBottom: '24px' }}>
-              Fill out the form below to drop a quick message directly to my inbox.
+              {isHireMode
+                ? 'Looking to hire for a software engineering role or internship? Share your opportunity details below.'
+                : 'Fill out the form below to drop a quick message directly to my inbox.'}
             </p>
+
+            {submitError && (
+              <div
+                role="alert"
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '10px',
+                  padding: '12px 16px',
+                  borderRadius: '10px',
+                  background: 'rgba(255, 26, 60, 0.14)',
+                  border: '1px solid rgba(255, 26, 60, 0.42)',
+                  color: '#fda4af',
+                  fontSize: '0.9rem',
+                  marginBottom: '18px',
+                }}
+              >
+                <AlertCircle size={18} style={{ flexShrink: 0 }} />
+                <span>{submitError}</span>
+              </div>
+            )}
 
             {formSubmitted ? (
               <div
                 style={{
                   padding: '24px',
                   borderRadius: '14px',
-                  background: 'rgba(16, 185, 129, 0.15)',
-                  border: '1px solid rgba(16, 185, 129, 0.3)',
-                  color: 'var(--accent-emerald)',
+                  background: 'rgba(0, 212, 255, 0.12)',
+                  border: '1px solid rgba(0, 212, 255, 0.35)',
+                  color: '#7ee8ff',
                   textAlign: 'center',
                 }}
               >
                 <Check size={40} style={{ margin: '0 auto 12px auto' }} />
-                <h4 style={{ fontSize: '1.2rem', fontWeight: 700 }}>Message Sent Successfully!</h4>
-                <p style={{ fontSize: '0.9rem', color: 'var(--text-main)', marginTop: '6px' }}>
-                  Thank you, S. Ahamed Aashiq will respond to your query shortly.
+                <h4 style={{ fontSize: '1.2rem', fontWeight: 700, color: '#ffffff' }}>
+                  {isHireMode ? 'Hiring Enquiry Submitted!' : 'Message Sent Successfully!'}
+                </h4>
+                <p style={{ fontSize: '0.9rem', color: '#e2e8f0', marginTop: '6px' }}>
+                  {submitMessage || 'Thank you, S. Ahamed Aashiq will respond to your query shortly.'}
                 </p>
               </div>
+            ) : isHireMode ? (
+              <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '18px' }}>
+                <div>
+                  <label style={{ display: 'block', fontSize: '0.875rem', fontWeight: 600, marginBottom: '6px', color: '#e2e8f0' }}>
+                    Recruiter Name *
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    value={hireData.recruiterName}
+                    onChange={(e) => setHireData({ ...hireData, recruiterName: e.target.value })}
+                    placeholder="Alex Morgan"
+                    className="cyber-input"
+                  />
+                </div>
+
+                <div>
+                  <label style={{ display: 'block', fontSize: '0.875rem', fontWeight: 600, marginBottom: '6px', color: '#e2e8f0' }}>
+                    Company Name *
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    value={hireData.companyName}
+                    onChange={(e) => setHireData({ ...hireData, companyName: e.target.value })}
+                    placeholder="TechCorp Solutions"
+                    className="cyber-input"
+                  />
+                </div>
+
+                <div>
+                  <label style={{ display: 'block', fontSize: '0.875rem', fontWeight: 600, marginBottom: '6px', color: '#e2e8f0' }}>
+                    Work Email Address *
+                  </label>
+                  <input
+                    type="email"
+                    required
+                    value={hireData.email}
+                    onChange={(e) => setHireData({ ...hireData, email: e.target.value })}
+                    placeholder="recruiter@company.com"
+                    className="cyber-input"
+                  />
+                </div>
+
+                <div>
+                  <label style={{ display: 'block', fontSize: '0.875rem', fontWeight: 600, marginBottom: '6px', color: '#e2e8f0' }}>
+                    Job Role *
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    value={hireData.jobRole}
+                    onChange={(e) => setHireData({ ...hireData, jobRole: e.target.value })}
+                    placeholder="Full Stack Developer / Software Engineer"
+                    className="cyber-input"
+                  />
+                </div>
+
+                <div>
+                  <label style={{ display: 'block', fontSize: '0.875rem', fontWeight: 600, marginBottom: '6px', color: '#e2e8f0' }}>
+                    Enquiry Message *
+                  </label>
+                  <textarea
+                    rows={4}
+                    required
+                    value={hireData.message}
+                    onChange={(e) => setHireData({ ...hireData, message: e.target.value })}
+                    placeholder="Share role details, interview timeline, or project scope..."
+                    className="cyber-input"
+                    style={{ resize: 'vertical' }}
+                  />
+                </div>
+
+                <button
+                  type="submit"
+                  disabled={isSubmitting}
+                  className="btn btn-primary"
+                  style={{ width: '100%', marginTop: '6px', opacity: isSubmitting ? 0.7 : 1 }}
+                >
+                  <Briefcase size={18} />
+                  <span>{isSubmitting ? 'Submitting Enquiry...' : 'Submit Hiring Enquiry'}</span>
+                </button>
+              </form>
             ) : (
               <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '18px' }}>
                 <div>
-                  <label style={{ display: 'block', fontSize: '0.875rem', fontWeight: 600, marginBottom: '6px', color: 'var(--text-main)' }}>
+                  <label style={{ display: 'block', fontSize: '0.875rem', fontWeight: 600, marginBottom: '6px', color: '#e2e8f0' }}>
                     Your Name *
                   </label>
                   <input
@@ -276,21 +564,12 @@ const Contact = () => {
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                     placeholder="John Doe"
-                    style={{
-                      width: '100%',
-                      padding: '12px 16px',
-                      borderRadius: '10px',
-                      background: 'rgba(255, 255, 255, 0.05)',
-                      border: '1px solid var(--glass-border)',
-                      color: '#ffffff',
-                      fontSize: '0.95rem',
-                      outline: 'none',
-                    }}
+                    className="cyber-input"
                   />
                 </div>
 
                 <div>
-                  <label style={{ display: 'block', fontSize: '0.875rem', fontWeight: 600, marginBottom: '6px', color: 'var(--text-main)' }}>
+                  <label style={{ display: 'block', fontSize: '0.875rem', fontWeight: 600, marginBottom: '6px', color: '#e2e8f0' }}>
                     Your Email Address *
                   </label>
                   <input
@@ -299,21 +578,12 @@ const Contact = () => {
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                     placeholder="john@example.com"
-                    style={{
-                      width: '100%',
-                      padding: '12px 16px',
-                      borderRadius: '10px',
-                      background: 'rgba(255, 255, 255, 0.05)',
-                      border: '1px solid var(--glass-border)',
-                      color: '#ffffff',
-                      fontSize: '0.95rem',
-                      outline: 'none',
-                    }}
+                    className="cyber-input"
                   />
                 </div>
 
                 <div>
-                  <label style={{ display: 'block', fontSize: '0.875rem', fontWeight: 600, marginBottom: '6px', color: 'var(--text-main)' }}>
+                  <label style={{ display: 'block', fontSize: '0.875rem', fontWeight: 600, marginBottom: '6px', color: '#e2e8f0' }}>
                     Subject
                   </label>
                   <input
@@ -321,21 +591,12 @@ const Contact = () => {
                     value={formData.subject}
                     onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
                     placeholder="Software Project Inquiry"
-                    style={{
-                      width: '100%',
-                      padding: '12px 16px',
-                      borderRadius: '10px',
-                      background: 'rgba(255, 255, 255, 0.05)',
-                      border: '1px solid var(--glass-border)',
-                      color: '#ffffff',
-                      fontSize: '0.95rem',
-                      outline: 'none',
-                    }}
+                    className="cyber-input"
                   />
                 </div>
 
                 <div>
-                  <label style={{ display: 'block', fontSize: '0.875rem', fontWeight: 600, marginBottom: '6px', color: 'var(--text-main)' }}>
+                  <label style={{ display: 'block', fontSize: '0.875rem', fontWeight: 600, marginBottom: '6px', color: '#e2e8f0' }}>
                     Message *
                   </label>
                   <textarea
@@ -344,23 +605,19 @@ const Contact = () => {
                     value={formData.message}
                     onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                     placeholder="Hi Ahamed, I would like to discuss..."
-                    style={{
-                      width: '100%',
-                      padding: '12px 16px',
-                      borderRadius: '10px',
-                      background: 'rgba(255, 255, 255, 0.05)',
-                      border: '1px solid var(--glass-border)',
-                      color: '#ffffff',
-                      fontSize: '0.95rem',
-                      outline: 'none',
-                      resize: 'vertical',
-                    }}
+                    className="cyber-input"
+                    style={{ resize: 'vertical' }}
                   />
                 </div>
 
-                <button type="submit" className="btn btn-primary" style={{ width: '100%', marginTop: '6px' }}>
+                <button
+                  type="submit"
+                  disabled={isSubmitting}
+                  className="btn btn-primary"
+                  style={{ width: '100%', marginTop: '6px', opacity: isSubmitting ? 0.7 : 1 }}
+                >
                   <Send size={18} />
-                  <span>Send Message</span>
+                  <span>{isSubmitting ? 'Sending Message...' : 'Send Message'}</span>
                 </button>
               </form>
             )}

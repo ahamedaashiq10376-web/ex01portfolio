@@ -5,7 +5,9 @@ const Skills = () => {
   const skillCategories = [
     {
       category: 'Programming Languages',
-      icon: <Terminal size={22} color="var(--accent-cyan)" />,
+      icon: <Terminal size={22} color="#00d4ff" />,
+      accentBg: 'rgba(0, 212, 255, 0.14)',
+      accentBorder: 'rgba(0, 212, 255, 0.3)',
       skills: [
         { name: 'Java', level: 90, desc: 'OOP, Core Java, Data Structures' },
         { name: 'Python', level: 85, desc: 'Scripting, Automation, Algorithms' },
@@ -14,7 +16,9 @@ const Skills = () => {
     },
     {
       category: 'Web Technologies',
-      icon: <Code size={22} color="var(--accent-indigo)" />,
+      icon: <Code size={22} color="#ff2a4b" />,
+      accentBg: 'rgba(255, 26, 60, 0.14)',
+      accentBorder: 'rgba(255, 26, 60, 0.3)',
       skills: [
         { name: 'HTML', level: 95, desc: 'Semantic Markup, Accessibility, SEO' },
         { name: 'CSS', level: 90, desc: 'Flexbox, Grid, Glassmorphism, Animations' },
@@ -23,7 +27,9 @@ const Skills = () => {
     },
     {
       category: 'Frameworks & Backend',
-      icon: <Layers size={22} color="var(--accent-purple)" />,
+      icon: <Layers size={22} color="#00d4ff" />,
+      accentBg: 'rgba(0, 212, 255, 0.14)',
+      accentBorder: 'rgba(0, 212, 255, 0.3)',
       skills: [
         { name: 'React.js', level: 88, desc: 'Hooks, Component State, Modern UI' },
         { name: 'Node.js', level: 82, desc: 'REST APIs, Express, Backend Services' },
@@ -31,7 +37,9 @@ const Skills = () => {
     },
     {
       category: 'Database',
-      icon: <Database size={22} color="var(--accent-emerald)" />,
+      icon: <Database size={22} color="#ff2a4b" />,
+      accentBg: 'rgba(255, 26, 60, 0.14)',
+      accentBorder: 'rgba(255, 26, 60, 0.3)',
       skills: [
         { name: 'MongoDB', level: 85, desc: 'NoSQL Schemas, Aggregation, Atlas' },
         { name: 'SQL', level: 82, desc: 'Relational Design, Queries, Joins' },
@@ -82,7 +90,7 @@ const Skills = () => {
                   alignItems: 'center',
                   gap: '12px',
                   paddingBottom: '16px',
-                  borderBottom: '1px solid var(--glass-border)',
+                  borderBottom: '1px solid rgba(0, 212, 255, 0.14)',
                 }}
               >
                 <div
@@ -90,16 +98,16 @@ const Skills = () => {
                     width: '42px',
                     height: '42px',
                     borderRadius: '10px',
-                    background: 'rgba(255, 255, 255, 0.05)',
+                    background: cat.accentBg,
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
-                    border: '1px solid var(--glass-border)',
+                    border: `1px solid ${cat.accentBorder}`,
                   }}
                 >
                   {cat.icon}
                 </div>
-                <h3 style={{ fontSize: '1.2rem', fontWeight: 700 }}>{cat.category}</h3>
+                <h3 style={{ fontSize: '1.2rem', fontWeight: 700, color: '#ffffff' }}>{cat.category}</h3>
               </div>
 
               {/* Skill Items */}
@@ -107,11 +115,11 @@ const Skills = () => {
                 {cat.skills.map((skill, sIdx) => (
                   <div key={sIdx}>
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '6px' }}>
-                      <span style={{ fontWeight: 600, fontSize: '0.95rem', color: '#0f172a', display: 'flex', alignItems: 'center', gap: '6px' }}>
-                        <CheckCircle2 size={15} color="#0f172a" />
+                      <span style={{ fontWeight: 600, fontSize: '0.95rem', color: '#f8fafc', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                        <CheckCircle2 size={15} color="#00d4ff" />
                         {skill.name}
                       </span>
-                      <span style={{ fontSize: '0.8125rem', color: 'var(--text-dim)', fontWeight: 600 }}>
+                      <span style={{ fontSize: '0.8125rem', color: '#7ee8ff', fontWeight: 600 }}>
                         {skill.level}%
                       </span>
                     </div>
@@ -122,16 +130,17 @@ const Skills = () => {
                         width: '100%',
                         height: '6px',
                         borderRadius: '9999px',
-                        background: '#e2e8f0',
+                        background: 'rgba(255, 255, 255, 0.08)',
                         overflow: 'hidden',
-                        marginBottom: '4px',
+                        marginBottom: '5px',
                       }}
                     >
                       <div
                         style={{
                           width: `${skill.level}%`,
                           height: '100%',
-                          background: 'var(--gradient-primary)',
+                          background: 'linear-gradient(90deg, #00d4ff 0%, #ff1a3c 100%)',
+                          boxShadow: '0 0 10px rgba(0, 212, 255, 0.45)',
                           borderRadius: '9999px',
                           transition: 'width 1s ease-in-out',
                         }}

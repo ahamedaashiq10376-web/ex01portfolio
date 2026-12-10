@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Menu, X, Code2, Download, Send } from 'lucide-react';
+import { Menu, X, Download, Send } from 'lucide-react';
 
 const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -49,10 +49,13 @@ const Navbar = () => {
         right: 0,
         zIndex: 1000,
         padding: isScrolled ? '12px 0' : '20px 0',
-        background: isScrolled ? 'rgba(255, 255, 255, 0.92)' : 'transparent',
-        backdropFilter: isScrolled ? 'blur(16px)' : 'none',
-        WebkitBackdropFilter: isScrolled ? 'blur(16px)' : 'none',
-        borderBottom: isScrolled ? '1px solid rgba(15, 23, 42, 0.08)' : '1px solid transparent',
+        background: isScrolled ? 'rgba(2, 4, 12, 0.88)' : 'transparent',
+        backdropFilter: isScrolled ? 'blur(18px)' : 'none',
+        WebkitBackdropFilter: isScrolled ? 'blur(18px)' : 'none',
+        borderBottom: isScrolled
+          ? '1px solid rgba(0, 212, 255, 0.16)'
+          : '1px solid transparent',
+        boxShadow: isScrolled ? '0 8px 30px rgba(0, 0, 0, 0.55)' : 'none',
         transition: 'all 0.3s ease',
       }}
     >
@@ -72,30 +75,24 @@ const Navbar = () => {
           style={{
             display: 'flex',
             alignItems: 'center',
-            gap: '10px',
             textDecoration: 'none',
-            color: 'var(--text-main)',
+            color: '#ffffff',
             fontWeight: 800,
             fontSize: '1.25rem',
-            fontFamily: "'Outfit', sans-serif",
+            fontFamily: "'Orbitron', 'Outfit', sans-serif",
+            letterSpacing: '0.03em',
           }}
         >
-          <div
-            style={{
-              width: '38px',
-              height: '38px',
-              borderRadius: '10px',
-              background: 'var(--gradient-primary)',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              boxShadow: '0 4px 15px rgba(99, 102, 241, 0.4)',
-            }}
-          >
-            <Code2 size={22} color="#ffffff" />
-          </div>
           <span>
-            Ahamed <span style={{ color: 'var(--accent-cyan)' }}>Aashiq</span>
+            Ahamed{' '}
+            <span
+              style={{
+                color: '#ff2a4b',
+                textShadow: '0 0 12px rgba(255, 26, 60, 0.55)',
+              }}
+            >
+              Aashiq
+            </span>
           </span>
         </a>
 
@@ -104,7 +101,7 @@ const Navbar = () => {
           style={{
             display: 'flex',
             alignItems: 'center',
-            gap: '32px',
+            gap: '30px',
           }}
           className="desktop-nav"
         >
@@ -116,12 +113,13 @@ const Navbar = () => {
                 href={link.href}
                 style={{
                   textDecoration: 'none',
-                  color: isActive ? 'var(--accent-cyan)' : 'var(--text-muted)',
+                  color: isActive ? '#00d4ff' : 'var(--text-muted)',
                   fontWeight: isActive ? 600 : 500,
                   fontSize: '0.9375rem',
                   transition: 'all 0.2s ease',
                   position: 'relative',
                   padding: '4px 0',
+                  textShadow: isActive ? '0 0 10px rgba(0, 212, 255, 0.45)' : 'none',
                 }}
               >
                 {link.name}
@@ -133,8 +131,9 @@ const Navbar = () => {
                       left: 0,
                       right: 0,
                       height: '2px',
-                      background: 'var(--gradient-primary)',
+                      background: 'linear-gradient(90deg, #00d4ff, #ff1a3c)',
                       borderRadius: '2px',
+                      boxShadow: '0 0 8px rgba(0, 212, 255, 0.6)',
                     }}
                   />
                 )}
@@ -145,11 +144,21 @@ const Navbar = () => {
 
         {/* Action Button */}
         <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }} className="desktop-actions">
-          <a href="/resume.pdf" download="S_Ahamed_Aashiq_Resume.pdf" className="btn btn-secondary" style={{ padding: '8px 18px', fontSize: '0.875rem' }}>
+          <a
+            href="/resume.pdf"
+            download="S_Ahamed_Aashiq_Resume.pdf"
+            className="btn btn-secondary"
+            style={{ padding: '8px 18px', fontSize: '0.875rem' }}
+          >
             <Download size={16} />
             <span>Resume</span>
           </a>
-          <a href="#contact" className="btn btn-primary" style={{ padding: '8px 18px', fontSize: '0.875rem' }}>
+          <a
+            href="#contact"
+            onClick={() => window.dispatchEvent(new CustomEvent('portfolio:inquiry-mode', { detail: 'hire' }))}
+            className="btn btn-primary"
+            style={{ padding: '8px 18px', fontSize: '0.875rem' }}
+          >
             <Send size={16} />
             <span>Hire Me</span>
           </a>
@@ -160,9 +169,9 @@ const Navbar = () => {
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
           style={{
             display: 'none',
-            background: 'rgba(255, 255, 255, 0.05)',
-            border: '1px solid var(--glass-border)',
-            color: 'var(--text-main)',
+            background: 'rgba(15, 23, 42, 0.75)',
+            border: '1px solid rgba(0, 212, 255, 0.3)',
+            color: '#ffffff',
             padding: '8px',
             borderRadius: '8px',
             cursor: 'pointer',
@@ -179,39 +188,44 @@ const Navbar = () => {
         <div
           style={{
             position: 'fixed',
-            top: '70px',
+            top: '74px',
             left: '16px',
             right: '16px',
-            background: 'rgba(255, 255, 255, 0.98)',
+            background: 'rgba(4, 8, 20, 0.96)',
             backdropFilter: 'blur(20px)',
-            border: '1px solid var(--glass-border-hover)',
+            WebkitBackdropFilter: 'blur(20px)',
+            border: '1px solid rgba(0, 212, 255, 0.28)',
             borderRadius: '16px',
             padding: '24px',
-            boxShadow: '0 20px 40px rgba(15, 23, 42, 0.15)',
+            boxShadow: '0 24px 48px rgba(0, 0, 0, 0.75), 0 0 24px rgba(0, 212, 255, 0.14)',
             display: 'flex',
             flexDirection: 'column',
-            gap: '16px',
+            gap: '12px',
             zIndex: 999,
           }}
         >
-          {navLinks.map((link) => (
-            <a
-              key={link.name}
-              href={link.href}
-              onClick={() => setMobileMenuOpen(false)}
-              style={{
-                textDecoration: 'none',
-                color: activeSection === link.href.replace('#', '') ? 'var(--accent-cyan)' : 'var(--text-main)',
-                fontWeight: 600,
-                fontSize: '1.05rem',
-                padding: '8px 12px',
-                borderRadius: '8px',
-                background: activeSection === link.href.replace('#', '') ? 'rgba(6, 182, 212, 0.1)' : 'transparent',
-              }}
-            >
-              {link.name}
-            </a>
-          ))}
+          {navLinks.map((link) => {
+            const isActive = activeSection === link.href.replace('#', '');
+            return (
+              <a
+                key={link.name}
+                href={link.href}
+                onClick={() => setMobileMenuOpen(false)}
+                style={{
+                  textDecoration: 'none',
+                  color: isActive ? '#00d4ff' : '#f1f5f9',
+                  fontWeight: 600,
+                  fontSize: '1.05rem',
+                  padding: '10px 14px',
+                  borderRadius: '10px',
+                  background: isActive ? 'rgba(0, 212, 255, 0.12)' : 'transparent',
+                  border: isActive ? '1px solid rgba(0, 212, 255, 0.25)' : '1px solid transparent',
+                }}
+              >
+                {link.name}
+              </a>
+            );
+          })}
           <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', marginTop: '12px' }}>
             <a href="/resume.pdf" download="S_Ahamed_Aashiq_Resume.pdf" className="btn btn-secondary" style={{ width: '100%' }}>
               <Download size={18} />
