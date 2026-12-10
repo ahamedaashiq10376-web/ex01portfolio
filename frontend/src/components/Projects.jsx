@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { Rocket, ShieldCheck, Droplets, HeartHandshake, Globe, ShoppingBag, ExternalLink, CheckCircle2, X } from 'lucide-react';
+import { motion } from 'framer-motion';
+import { Rocket, ShieldCheck, Droplets, HeartHandshake, Globe, BrainCircuit, Eye, ExternalLink, CheckCircle2, X } from 'lucide-react';
 
 const Projects = () => {
   const [activeModal, setActiveModal] = useState(null);
@@ -82,18 +83,33 @@ const Projects = () => {
     },
     {
       id: '06',
-      title: 'Food Delivery Website 🍔',
-      category: 'E-Commerce App',
-      icon: <ShoppingBag size={24} color="#ff2a4b" />,
-      shortDesc: 'Users restaurants browse panni food items select, cart-la add, order place panna mudiyura food delivery web application.',
-      fullDesc: 'Interactive full-stack food delivery application where users can discover top local restaurants, browse menu categories, add customized food items to cart, and place instant food orders seamlessly.',
+      title: 'MastiGuard – AI-Based Bovine Mastitis Prediction',
+      category: 'AI & Machine Learning',
+      icon: <BrainCircuit size={24} color="#ff2a4b" />,
+      shortDesc: 'An AI-based predictive modelling system for early forecasting of bovine mastitis in dairy cattle.',
+      fullDesc: 'An AI-based predictive modelling system built with Python, Machine Learning, FastAPI, and MongoDB for early forecasting of bovine mastitis in dairy cattle.',
       features: [
-        'Restaurant discovery & dish filter',
-        'Interactive real-time Shopping Cart',
-        'Order placement & summary breakdown',
-        'Responsive mobile-first user experience',
+        'Early forecasting of bovine mastitis in dairy cattle',
+        'Machine Learning predictive modelling pipeline',
+        'FastAPI backend service integration',
+        'MongoDB data storage and retrieval',
       ],
-      tags: ['React.js', 'Node.js', 'MongoDB', 'Express'],
+      tags: ['Python', 'Machine Learning', 'FastAPI', 'MongoDB'],
+    },
+    {
+      id: '07',
+      title: 'VMAS Optical – Optical E-commerce Web Application',
+      category: 'E-Commerce App',
+      icon: <Eye size={24} color="#00d4ff" />,
+      shortDesc: 'An optical e-commerce application for browsing eyewear products and managing shopping carts and orders.',
+      fullDesc: 'An optical e-commerce web application built with React.js, JavaScript, and MySQL for browsing eyewear products and managing shopping carts and orders.',
+      features: [
+        'Eyewear product browsing and catalog views',
+        'Interactive shopping cart management',
+        'Order placement and order management',
+        'MySQL database integration',
+      ],
+      tags: ['React.js', 'JavaScript', 'MySQL'],
     },
   ];
 
@@ -125,9 +141,13 @@ const Projects = () => {
           {projectsData.map((project, idx) => {
             const isBlue = idx % 2 === 0;
             return (
-              <div
+              <motion.div
                 key={project.id}
                 className="glass-card"
+                initial={{ opacity: 0, y: 22 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{ duration: 0.5, delay: Math.min(idx * 0.06, 0.36), ease: [0.22, 1, 0.36, 1] }}
                 style={{
                   padding: '30px',
                   display: 'flex',
@@ -190,12 +210,23 @@ const Projects = () => {
 
                   {/* Features Highlights */}
                   {project.features && (
-                    <div style={{ display: 'flex', flexDirection: 'column', gap: '6px', marginBottom: '20px' }}>
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: '6px', marginBottom: '18px' }}>
                       {project.features.slice(0, 3).map((feat, fIdx) => (
                         <div key={fIdx} style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.85rem', color: '#e2e8f0' }}>
                           <CheckCircle2 size={14} color={isBlue ? '#00d4ff' : '#ff4d6d'} />
                           <span>{feat}</span>
                         </div>
+                      ))}
+                    </div>
+                  )}
+
+                  {/* Technology Tags */}
+                  {project.tags && (
+                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
+                      {project.tags.map((tag, tIdx) => (
+                        <span key={tIdx} className="tech-tag" style={{ fontSize: '0.75rem', padding: '4px 10px' }}>
+                          {tag}
+                        </span>
                       ))}
                     </div>
                   )}
@@ -212,7 +243,7 @@ const Projects = () => {
                     <ExternalLink size={16} />
                   </button>
                 </div>
-              </div>
+              </motion.div>
             );
           })}
         </div>
